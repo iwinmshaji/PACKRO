@@ -11,7 +11,7 @@
   --color-line: rgba(201, 179, 255, 0.22);
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-display: var(--font-unbounded), ui-sans-serif, sans-serif;
 }
 

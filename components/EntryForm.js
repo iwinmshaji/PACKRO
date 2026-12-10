@@ -38,9 +38,7 @@ export default function EntryForm() {
         className="glass relative rounded-3xl px-6 pt-6 pb-6 sm:px-8 lg:pt-14 lg:-rotate-2 lg:[clip-path:polygon(20%_0,80%_0,100%_8%,100%_100%,0_100%,0_8%)]"
       >
         <span className="hidden lg:block absolute top-5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-night ring-[3px] ring-lavender" />
-        <div className="font-display text-[10px] tracking-[0.3em] text-lantern">TAG Nº 001</div>
-        <h2 className="font-serif text-3xl lg:text-4xl mt-2 leading-none">Who&apos;s packing?</h2>
-        <p className="text-sm text-moon/60 mt-2">Enter a username. New names get a fresh space.</p>
+        <h2 className="font-serif text-3xl lg:text-4xl leading-none">Who&apos;s packing?</h2>
 
         <label className="block mt-6">
           <span className="label">Username</span>
@@ -48,7 +46,7 @@ export default function EntryForm() {
             className="field text-lg"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="e.g. ims"
+            placeholder="e.g. sreez"
             autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
@@ -61,11 +59,6 @@ export default function EntryForm() {
           {busy ? "Opening…" : "Open my packages"}
           {!busy && <ArrowRight size={18} />}
         </button>
-
-        <div className="mt-6 pt-4 border-t border-dashed border-line flex justify-between text-xs text-moon/50">
-          <span>No password needed</span>
-          <span>Saved to your name</span>
-        </div>
       </form>
     </div>
   );
