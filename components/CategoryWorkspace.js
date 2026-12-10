@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Plus, Search, Shirt, Tag } from "lucide-react";
+import { CalendarDays, Library as LibraryIcon, Plus, Search, Shirt, Tag } from "lucide-react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
 import PackageNav, { TYPE_ICON, usePackage } from "./PackageNav";
@@ -9,6 +9,7 @@ import ItemCard from "./ItemCard";
 import ItemForm, { SLOT_LABEL } from "./ItemForm";
 import ConfirmDialog from "./ConfirmDialog";
 import OutfitPlanner from "./OutfitPlanner";
+import LibraryPicker from "./LibraryPicker";
 import { Empty, Loading } from "./States";
 
 const HINT = {
@@ -29,6 +30,7 @@ export default function CategoryWorkspace({ id, categoryId }) {
   const [form, setForm] = useState(null); // { item?, slot? }
   const [deleting, setDeleting] = useState(null);
   const [tab, setTab] = useState("wardrobe");
+  const [picker, setPicker] = useState(null); // null | { kind? }
 
   const category = pkg?.categories.find((c) => c._id === categoryId);
 
@@ -51,6 +53,14 @@ export default function CategoryWorkspace({ id, categoryId }) {
     if (!items || !t) return items;
     return items.filter((i) => [i.name, i.description, i.notes].some((s) => s?.toLowerCase().includes(t)));
   }, [items, q]);
+
+  const fromLibrary = useMemo(() => new Set((items || []).filter((i) => i.libraryItemId).map((i) => String(i.libraryItemId))), [items]);
+
+  const imported = (added) => {
+    if (!added.length) return;
+    setItems((list) => [...added, ...list]);
+    reload();
+  };
 
   const saved = (item, isNew) => {
     setItems((list) => (isNew ? [item, ...list] : list.map((i) => (i._id === item._id ? item : i))));
@@ -127,7 +137,12 @@ export default function CategoryWorkspace({ id, categoryId }) {
         <OutfitPlanner packageId={pkg._id} wardrobe={items} onChange={reload} />
       ) : isWardrobe ? (
         <>
-          <div className="flex gap-3 mb-5">{searchBox}</div>
+          <div className="flex gap-3 mb-5">
+            {searchBox}
+            <button className="btn-ghost" onClick={() => setPicker({})}>
+              <LibraryIcon size={17} /> <span className="hidden sm:inline">Add from library</span>
+            </button>
+          </div>
           {/* three independent columns; side-scroll on phones */}
           <div className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-thin -mx-4 px-4 sm:mx-0 sm:px-0 pb-2">
             {["top", "bottom", "other"].map((slot) => {
@@ -141,9 +156,14 @@ export default function CategoryWorkspace({ id, categoryId }) {
                       </h3>
                       <p className="text-[11px] text-moon/45 mt-1">{HINT[slot]}</p>
                     </div>
-                    <button className="btn !px-3 !py-2" onClick={() => setForm({ slot })} aria-label={`Add to ${SLOT_LABEL[slot]}`}>
-                      <Plus size={16} /> Add
-                    </button>
+                    <div className="flex gap-1.5">
+                      <button className="btn-ghost !px-2.5 !py-2" onClick={() => setPicker({ kind: slot })} title="Add from library" aria-label={`Add ${SLOT_LABEL[slot]} from library`}>
+                        <LibraryIcon size={16} />
+                      </button>
+                      <button className="btn !px-3 !py-2" onClick={() => setForm({ slot })} aria-label={`Add to ${SLOT_LABEL[slot]}`}>
+                        <Plus size={16} /> Add
+                      </button>
+                    </div>
                   </header>
                   <div className="flex-1 overflow-y-auto scroll-thin p-3 max-h-[65dvh] lg:max-h-none">
                     {col.length === 0 ? (
@@ -166,6 +186,9 @@ export default function CategoryWorkspace({ id, categoryId }) {
         <>
           <div className="flex gap-3 mb-6">
             {searchBox}
+            <button className="btn-ghost" onClick={() => setPicker({})}>
+              <LibraryIcon size={17} /> <span className="hidden sm:inline">Add from library</span>
+            </button>
             <button className="btn" onClick={() => setForm({})}>
               <Plus size={18} /> <span className="hidden sm:inline">Add item</span>
             </button>
@@ -197,6 +220,14 @@ export default function CategoryWorkspace({ id, categoryId }) {
         slot={form?.slot}
         categoryId={category._id}
         categoryName={category.name}
+      />
+      <LibraryPicker
+        open={!!picker}
+        onClose={() => setPicker(null)}
+        category={category}
+        startKind={picker?.kind}
+        existing={fromLibrary}
+        onAdded={imported}
       />
       <ConfirmDialog
         open={!!deleting}

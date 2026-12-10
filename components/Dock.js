@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Briefcase, LogOut, Plus } from "lucide-react";
+import { Briefcase, Library, LogOut, Plus } from "lucide-react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
 
@@ -42,6 +42,13 @@ export default function Dock({ username }) {
         >
           <Briefcase size={19} />
         </Link>
+        <Link
+          href="/library"
+          title="Library"
+          className={`w-12 h-12 rounded-2xl grid place-items-center transition ${path.startsWith("/library") ? "bg-lavender text-night" : "text-lavender hover:bg-white/10"}`}
+        >
+          <Library size={19} />
+        </Link>
         <button title="New package" onClick={newPackage} className="w-12 h-12 rounded-2xl grid place-items-center text-lavender hover:bg-white/10 transition">
           <Plus size={20} />
         </button>
@@ -69,6 +76,9 @@ export default function Dock({ username }) {
       <nav className="glass lg:hidden fixed left-4 right-4 bottom-4 z-40 rounded-[22px] flex items-center justify-around px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <Link href="/packages" className={`w-12 h-12 rounded-2xl grid place-items-center ${onDashboard ? "bg-lavender text-night" : "text-lavender"}`} aria-label="Packages">
           <Briefcase size={20} />
+        </Link>
+        <Link href="/library" className={`w-12 h-12 rounded-2xl grid place-items-center ${path.startsWith("/library") ? "bg-lavender text-night" : "text-lavender"}`} aria-label="Library">
+          <Library size={20} />
         </Link>
         <button onClick={newPackage} className="w-14 h-14 -mt-8 rounded-2xl grid place-items-center bg-lantern text-night shadow-lg shadow-lantern/30" aria-label="New package">
           <Plus size={24} />

@@ -177,6 +177,28 @@ body {
   }
 }
 
+/* ---------- inside the app (everything after login) ----------
+   One plain font everywhere; the login page keeps its own type. */
+.app-ui {
+  font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+}
+.app-ui .mark { font-family: var(--font-unbounded), sans-serif; } /* logo keeps its brand font */
+.app-ui h1.font-serif { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.05; }
+.app-ui .font-serif {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.app-ui i { font-style: normal; }
+.app-ui .label,
+.app-ui .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 /* thin scrollbars inside the wardrobe columns */
 .scroll-thin { scrollbar-width: thin; scrollbar-color: rgba(201, 179, 255, 0.3) transparent; }
 .scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }

@@ -1,9 +1,10 @@
-import { Newsreader, Space_Grotesk, Unbounded } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, Space_Grotesk, Unbounded } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
 const body = Space_Grotesk({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"] });
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["normal", "italic"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-ui", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], weight: ["600", "800"] });
 
 export const metadata = {
@@ -19,7 +20,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${body.variable} ${newsreader.variable} ${unbounded.variable} antialiased`}>
+    <html lang="en" className={`${body.variable} ${newsreader.variable} ${unbounded.variable} ${jakarta.variable} antialiased`}>
       <head>
         {/* poster shows on the very first paint, video takes over as soon as it can play */}
         <link rel="preload" href="/bg-poster.jpg" as="image" fetchPriority="high" />

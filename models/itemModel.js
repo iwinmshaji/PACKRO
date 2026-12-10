@@ -14,6 +14,8 @@ const itemSchema = new mongoose.Schema(
     notes: { type: String, trim: true, maxlength: 500, default: "" },
     quantity: { type: Number, default: 1, min: 1, max: 999 },
     slot: { type: String, enum: [...SLOTS, null], default: null },
+    // Set when the item was copied in from the library
+    libraryItemId: { type: mongoose.Schema.Types.ObjectId, ref: "libraryitems", default: null },
   },
   { timestamps: true }
 );

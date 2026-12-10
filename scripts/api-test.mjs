@@ -91,6 +91,24 @@ assert.equal((await a(`/api/packages/${p1._id}`)).j.totalItems, 4, "custom delet
 await a(`/api/packages/${p2._id}`, "DELETE");
 assert.equal((await a("/api/packages")).j.length, 1);
 
+// library
+assert.equal((await a("/api/library", "POST", { kind: "shoes", name: "x" })).s, 400, "bad section");
+const libShirt = (await a("/api/library", "POST", { kind: "top", name: "Lib shirt", image: PNG })).j;
+const libCream = (await a("/api/library", "POST", { kind: "skincare", name: "Sunscreen" })).j;
+assert.equal((await a("/api/library?kinds=top")).j.length, 1);
+assert.equal((await b("/api/library")).j.length, 0, "library isolated");
+assert.equal((await b(`/api/library/${libShirt._id}`, "DELETE")).s, 404);
+pkg = (await a(`/api/packages/${p1._id}`)).j;
+const outfitsCat = pkg.categories.find(c => c.type === "outfits")._id;
+r = await a("/api/items/import", "POST", { categoryId: outfitsCat, libraryItemIds: [libShirt._id, libCream._id] });
+assert.equal(r.s, 201); assert.equal(r.j.added.length, 1, "skincare not allowed in outfits");
+assert.equal(r.j.added[0].slot, "top"); assert.equal(r.j.added[0].image, PNG, "photo reused");
+r = await a("/api/items/import", "POST", { categoryId: outfitsCat, libraryItemIds: [libShirt._id] });
+assert.equal(r.j.added.length, 0); assert.equal(r.j.skipped, 1, "no duplicates");
+assert.equal((await b("/api/items/import", "POST", { categoryId: outfitsCat, libraryItemIds: [libShirt._id] })).s, 404, "import isolated");
+await a(`/api/library/${libShirt._id}`, "DELETE");
+assert.ok((await a(`/api/items?categoryId=${outfitsCat}`)).j.some(i => i.name === "Lib shirt"), "package copy kept");
+
 // logout
 await a("/api/session", "DELETE");
 assert.equal((await a("/api/packages")).s, 401, "logged out");

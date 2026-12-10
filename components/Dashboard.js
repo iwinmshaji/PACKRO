@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { ArrowRight, Briefcase, Library, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { api, pad2 } from "@/lib/client";
 import PackageForm from "./PackageForm";
@@ -83,6 +83,9 @@ export default function Dashboard({ username }) {
               className="bg-transparent outline-none py-3 w-full text-sm placeholder:text-moon/40"
             />
           </label>
+          <Link href="/library" className="btn-ghost hidden sm:inline-flex">
+            <Library size={17} /> Library
+          </Link>
           <button className="btn hidden sm:inline-flex" onClick={() => setEditing("new")}>
             <Plus size={18} /> New package
           </button>
