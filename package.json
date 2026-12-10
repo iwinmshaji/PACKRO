@@ -1,0 +1,26 @@
+{
+  "name": "packo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:api": "node scripts/api-test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "mongoose": "^9.13.4",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hot-toast": "^2.6.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4.3.3",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4.3.3"
+  }
+}

@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+# Background video + poster are cached by the browser/CDN so repeat visits start instantly
+[[headers]]
+  for = "/bg-*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

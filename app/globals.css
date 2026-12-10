@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0e0a22;
+  --color-dusk: #1a1240;
+  --color-violet: #7b4dff;
+  --color-lavender: #c9b3ff;
+  --color-moon: #f5efff;
+  --color-lantern: #ff9ad5;
+  --color-water: #5e6bff;
+  --color-line: rgba(201, 179, 255, 0.22);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-display: var(--font-unbounded), ui-sans-serif, sans-serif;
+}
+
+html {
+  background: var(--color-night);
+  color-scheme: dark;
+}
+
+body {
+  color: var(--color-moon);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- background video ---------- */
+.bg-media {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100lvh;
+  object-fit: cover;
+  object-position: center center; /* keeps the moon and lake centred on phones */
+  z-index: -2;
+  background: #0e0a22 url(/bg-poster.jpg) center / cover no-repeat;
+}
+.bg-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+@layer components {
+  .glass {
+    background: rgba(22, 14, 52, 0.5);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--color-line);
+  }
+  .glass-strong {
+    background: rgba(18, 11, 44, 0.86);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--color-line);
+  }
+
+  /* PACKO wordmark: the O is the square moon from the video */
+  .mark {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+  .mark .moon {
+    display: inline-block;
+    width: 0.74em;
+    height: 0.74em;
+    margin-left: 0.06em;
+    border-radius: 0.12em;
+    background: linear-gradient(135deg, #fff 0%, #ebe0ff 50%, #c9b3ff 100%);
+    box-shadow: 0 0 0.3em rgba(201, 179, 255, 0.55);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.9rem;
+    padding: 0.75rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: var(--color-lavender);
+    color: var(--color-night);
+    transition: background 0.15s, transform 0.15s, opacity 0.15s;
+    cursor: pointer;
+  }
+  .btn:hover { background: #ddd0ff; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.9rem;
+    padding: 0.7rem 1rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: rgba(245, 239, 255, 0.06);
+    color: var(--color-moon);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: rgba(245, 239, 255, 0.12); }
+  .btn-danger { background: #ff7a9c; color: #1b0712; }
+  .btn-danger:hover { background: #ff93ad; }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.7rem;
+    color: var(--color-lavender);
+    background: rgba(245, 239, 255, 0.06);
+    border: 1px solid var(--color-line);
+    transition: background 0.15s, color 0.15s;
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: rgba(245, 239, 255, 0.14); color: #fff; }
+
+  .field {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: rgba(14, 10, 34, 0.55);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--color-moon);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .field::placeholder { color: rgba(245, 239, 255, 0.35); }
+  .field:focus { border-color: var(--color-lavender); }
+  .label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-lavender);
+    margin-bottom: 0.4rem;
+  }
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-lantern);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: rgba(245, 239, 255, 0.06);
+    color: var(--color-lavender);
+  }
+  .outline-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-lavender);
+  }
+}
+
+/* thin scrollbars inside the wardrobe columns */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: rgba(201, 179, 255, 0.3) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(201, 179, 255, 0.3); border-radius: 6px; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.45s ease both; }
+
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
