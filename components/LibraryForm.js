@@ -57,7 +57,7 @@ export default function LibraryForm({ open, onClose, onSaved, item, kind }) {
                   type="button"
                   key={k}
                   onClick={() => setForm({ ...form, kind: k })}
-                  className={`rounded-xl py-2 text-sm border transition ${form.kind === k ? "bg-lavender text-night border-lavender font-semibold" : "border-line text-moon/70 hover:bg-white/10"}`}
+                  className={`rounded-xl py-2 text-sm border transition-colors ${form.kind === k ? "is-on border-transparent" : "border-line text-moon/70 hover:bg-white/10"}`}
                 >
                   {KIND_LABEL[k]}
                 </button>

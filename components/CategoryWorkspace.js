@@ -104,9 +104,9 @@ export default function CategoryWorkspace({ id, categoryId }) {
   );
 
   const searchBox = (
-    <label className="glass flex items-center gap-2.5 rounded-2xl px-4 flex-1 sm:max-w-sm">
-      <Search size={17} className="text-lavender shrink-0" />
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${category.name.toLowerCase()}…`} className="bg-transparent outline-none py-3 w-full text-sm placeholder:text-moon/40" />
+    <label className="field !flex items-center gap-2 !py-0 flex-1 sm:max-w-sm">
+      <Search size={16} className="text-moon/50 shrink-0" />
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="bg-transparent outline-none h-10 w-full text-sm placeholder:text-moon/40" />
     </label>
   );
 
@@ -123,7 +123,7 @@ export default function CategoryWorkspace({ id, categoryId }) {
             <button
               key={k}
               onClick={() => setTab(k)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm border transition ${tab === k ? "bg-moon text-night border-moon font-semibold" : "border-line text-moon/70 hover:bg-white/10"}`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm border transition-colors ${tab === k ? "is-on border-transparent" : "border-line text-moon/70 hover:bg-white/10"}`}
             >
               <I size={16} /> {label}
             </button>
@@ -140,7 +140,7 @@ export default function CategoryWorkspace({ id, categoryId }) {
           <div className="flex gap-3 mb-5">
             {searchBox}
             <button className="btn-ghost" onClick={() => setPicker({})}>
-              <LibraryIcon size={17} /> <span className="hidden sm:inline">Add from library</span>
+              <LibraryIcon size={16} /> <span className="hidden sm:inline">Add from library</span>
             </button>
           </div>
           {/* three independent columns; side-scroll on phones */}
@@ -148,15 +148,15 @@ export default function CategoryWorkspace({ id, categoryId }) {
             {["top", "bottom", "other"].map((slot) => {
               const col = shown.filter((i) => i.slot === slot);
               return (
-                <section key={slot} className="glass rounded-3xl flex flex-col min-w-[82vw] sm:min-w-[380px] lg:min-w-0 snap-start lg:h-[calc(100dvh-300px)] lg:min-h-[480px]">
+                <section key={slot} className="surface rounded-2xl flex flex-col min-w-[82vw] sm:min-w-[380px] lg:min-w-0 snap-start lg:h-[calc(100dvh-300px)] lg:min-h-[480px]">
                   <header className="flex items-center justify-between p-4 pb-3 border-b border-line">
                     <div>
-                      <h3 className="font-serif text-3xl leading-none">
+                      <h3 className="font-serif text-xl leading-none">
                         {SLOT_LABEL[slot]} <span className="text-base text-moon/40 font-sans">{col.length}</span>
                       </h3>
-                      <p className="text-[11px] text-moon/45 mt-1">{HINT[slot]}</p>
+                      <p className="text-xs text-moon/45 mt-1">{HINT[slot]}</p>
                     </div>
-                    <div className="flex gap-1.5">
+                    <div className="flex gap-2">
                       <button className="btn-ghost !px-2.5 !py-2" onClick={() => setPicker({ kind: slot })} title="Add from library" aria-label={`Add ${SLOT_LABEL[slot]} from library`}>
                         <LibraryIcon size={16} />
                       </button>
@@ -169,7 +169,7 @@ export default function CategoryWorkspace({ id, categoryId }) {
                     {col.length === 0 ? (
                       <button
                         onClick={() => setForm({ slot })}
-                        className="w-full h-40 rounded-2xl border border-dashed border-lavender/35 text-sm text-moon/50 hover:bg-white/5 transition"
+                        className="w-full h-40 rounded-2xl border border-dashed border-line text-sm text-moon/50 hover:bg-white/5 transition-colors"
                       >
                         {q ? "No matches here" : `No ${SLOT_LABEL[slot].toLowerCase()} yet — add one`}
                       </button>
@@ -187,10 +187,10 @@ export default function CategoryWorkspace({ id, categoryId }) {
           <div className="flex gap-3 mb-6">
             {searchBox}
             <button className="btn-ghost" onClick={() => setPicker({})}>
-              <LibraryIcon size={17} /> <span className="hidden sm:inline">Add from library</span>
+              <LibraryIcon size={16} /> <span className="hidden sm:inline">Add from library</span>
             </button>
             <button className="btn" onClick={() => setForm({})}>
-              <Plus size={18} /> <span className="hidden sm:inline">Add item</span>
+              <Plus size={16} /> <span className="hidden sm:inline">Add item</span>
             </button>
           </div>
           {items.length === 0 ? (
@@ -200,7 +200,7 @@ export default function CategoryWorkspace({ id, categoryId }) {
               text={PLACEHOLDER[category.type]}
               action={
                 <button className="btn" onClick={() => setForm({})}>
-                  <Plus size={18} /> Add first item
+                  <Plus size={16} /> Add first item
                 </button>
               }
             />

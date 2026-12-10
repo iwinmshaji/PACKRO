@@ -75,7 +75,7 @@ export default function ItemForm({ open, onClose, onSaved, item, categoryId, slo
                     type="button"
                     key={k}
                     onClick={() => setForm({ ...form, slot: k })}
-                    className={`rounded-xl py-2 text-sm border transition ${form.slot === k ? "bg-lavender text-night border-lavender font-semibold" : "border-line text-moon/70 hover:bg-white/10"}`}
+                    className={`rounded-xl py-2 text-sm border transition-colors ${form.slot === k ? "is-on border-transparent" : "border-line text-moon/70 hover:bg-white/10"}`}
                   >
                     {v}
                   </button>

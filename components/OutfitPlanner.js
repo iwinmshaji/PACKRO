@@ -103,9 +103,9 @@ export default function OutfitPlanner({ packageId, wardrobe, onChange }) {
 
   if (wardrobe.length === 0)
     return (
-      <div className="glass rounded-3xl p-10 text-center">
-        <CalendarDays className="mx-auto text-lavender" size={30} />
-        <h3 className="font-serif text-3xl mt-3">Your wardrobe is empty</h3>
+      <div className="surface rounded-2xl p-10 text-center">
+        <CalendarDays className="mx-auto text-moon/50" size={30} />
+        <h3 className="font-serif text-xl mt-3">Your wardrobe is empty</h3>
         <p className="text-sm text-moon/60 mt-2">Add tops, bottoms and other pieces in the Wardrobe tab, then come back to plan outfits by date.</p>
       </div>
     );
@@ -115,28 +115,28 @@ export default function OutfitPlanner({ packageId, wardrobe, onChange }) {
   return (
     <div className="grid xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-6 items-start">
       {/* builder */}
-      <section className="glass rounded-3xl p-5 sm:p-6 xl:sticky xl:top-6">
+      <section className="surface rounded-2xl p-5 sm:p-6 xl:sticky xl:top-6">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-serif text-3xl leading-none">{editingId ? "Edit outfit" : "Build an outfit"}</h2>
+          <h2 className="font-serif text-xl leading-none">{editingId ? "Edit outfit" : "Build an outfit"}</h2>
           {editingId && (
             <button className="btn-ghost !py-1.5 !text-xs" onClick={reset}>
-              <X size={14} /> Cancel edit
+              <X size={16} /> Cancel edit
             </button>
           )}
         </div>
 
         <div className="mt-5">
           <span className="label">Date</span>
-          <div className="flex gap-1.5 overflow-x-auto scroll-thin pb-2 -mx-1 px-1">
+          <div className="flex gap-2 overflow-x-auto scroll-thin pb-2 -mx-1 px-1">
             {strip.map((d) => (
               <button
                 key={d}
                 onClick={() => setDate(d)}
-                className={`shrink-0 w-12 rounded-xl py-2 text-center border transition ${d === date ? "bg-lavender text-night border-lavender" : "border-line hover:bg-white/10"}`}
+                className={`shrink-0 w-12 rounded-xl py-2 text-center border transition-colors ${d === date ? "is-on border-lavender" : "border-line hover:bg-white/10"}`}
               >
-                <div className="text-[10px] uppercase opacity-70">{formatDay(d, { weekday: "short" })}</div>
-                <div className="font-display text-base font-semibold">{formatDay(d, { day: "2-digit" })}</div>
-                <div className={`mx-auto mt-1 w-1.5 h-1.5 rounded-full ${plannedDays.has(d) ? (d === date ? "bg-night" : "bg-lantern") : "bg-transparent"}`} />
+                <div className="text-xs opacity-70">{formatDay(d, { weekday: "short" })}</div>
+                <div className="text-base font-medium tabular-nums">{formatDay(d, { day: "2-digit" })}</div>
+                <div className={`mx-auto mt-1 w-1.5 h-1.5 rounded-full ${plannedDays.has(d) ? "bg-lavender" : "bg-transparent"}`} />
               </button>
             ))}
           </div>
@@ -146,19 +146,19 @@ export default function OutfitPlanner({ packageId, wardrobe, onChange }) {
         {GROUPS.map(([key, slot, label]) => (
           <div key={key} className="mt-5">
             <span className="label">
-              {label} {pick[key].length > 0 && <span className="text-lantern">· {pick[key].length} selected</span>}
+              {label} {pick[key].length > 0 && <span className="text-moon/50 normal-case">· {pick[key].length} selected</span>}
             </span>
             {bySlot[slot].length === 0 ? (
               <p className="text-xs text-moon/45">Nothing in this column yet.</p>
             ) : (
-              <div className="flex gap-2.5 overflow-x-auto scroll-thin pb-2">
+              <div className="flex gap-2 overflow-x-auto scroll-thin pb-2">
                 {bySlot[slot].map((item) => {
                   const on = pick[key].includes(item._id);
                   return (
                     <button
                       key={item._id}
                       onClick={() => toggle(key, item._id)}
-                      className={`relative shrink-0 w-24 rounded-xl overflow-hidden border-2 transition text-left ${on ? "border-lantern" : "border-white/10 hover:border-lavender/60"}`}
+                      className={`relative shrink-0 w-24 rounded-xl overflow-hidden border-2 transition-colors text-left ${on ? "border-lavender" : "border-white/10 hover:border-line"}`}
                       aria-pressed={on}
                     >
                       <div className="aspect-square bg-night/60">
@@ -166,12 +166,12 @@ export default function OutfitPlanner({ packageId, wardrobe, onChange }) {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt="" className="w-full h-full object-cover" />
                         ) : (
-                          <span className="w-full h-full grid place-items-center font-serif text-3xl text-lavender/70 bg-[radial-gradient(circle_at_30%_20%,#3a2687,#140d33)]">{item.name[0]}</span>
+                          <span className="w-full h-full grid place-items-center font-serif text-xl text-moon/30 bg-white/[.04]">{item.name[0]}</span>
                         )}
                       </div>
-                      <div className="text-[11px] px-1.5 py-1 truncate bg-night/70">{item.name}</div>
+                      <div className="text-xs px-1.5 py-1 truncate bg-night/70">{item.name}</div>
                       {on && (
-                        <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-lantern text-night grid place-items-center">
+                        <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-lavender text-night grid place-items-center">
                           <Check size={12} strokeWidth={3} />
                         </span>
                       )}
@@ -188,7 +188,7 @@ export default function OutfitPlanner({ packageId, wardrobe, onChange }) {
           <input className="field" maxLength={300} value={pick.notes} onChange={(e) => setPick({ ...pick, notes: e.target.value })} placeholder="Office day, dinner after…" />
         </label>
 
-        <button className="btn w-full mt-5 !py-3.5" onClick={save} disabled={busy}>
+        <button className="btn w-full mt-5 !py-3" onClick={save} disabled={busy}>
           {busy ? "Saving…" : `${editingId ? "Update" : "Save"} outfit for ${formatDay(date, { weekday: "short", day: "numeric", month: "short" })}`}
           {!busy && count > 0 && <span className="text-night/60 text-xs">· {count} items</span>}
         </button>
@@ -196,35 +196,35 @@ export default function OutfitPlanner({ packageId, wardrobe, onChange }) {
 
       {/* chronological list */}
       <section>
-        <h2 className="font-serif text-3xl mb-4">Planned outfits</h2>
+        <h2 className="font-serif text-xl mb-4">Planned outfits</h2>
         {outfits === null ? (
           <Loading />
         ) : grouped.length === 0 ? (
-          <p className="text-sm text-moon/50 glass rounded-2xl p-5">No outfits planned yet. Pick a date and a few pieces, then save.</p>
+          <p className="text-sm text-moon/50 surface rounded-2xl p-5">No outfits planned yet. Pick a date and a few pieces, then save.</p>
         ) : (
           <ol className="relative border-l border-dashed border-line ml-2 space-y-6">
             {grouped.map(([day, list]) => (
               <li key={day} className="pl-5 relative">
-                <span className={`absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-[4px] ${day < todayStr() ? "bg-moon/30" : "bg-lantern"}`} />
+                <span className={`absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-[4px] ${day < todayStr() ? "bg-moon/30" : "bg-lavender"}`} />
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-2xl">{formatDay(day, { weekday: "long" })}</span>
+                  <span className="font-serif text-lg">{formatDay(day, { weekday: "long" })}</span>
                   <span className="text-xs text-moon/50">{formatDay(day, { day: "numeric", month: "short", year: "numeric" })}</span>
                 </div>
                 <div className="space-y-3 mt-2">
                   {list.map((o) => (
-                    <div key={o._id} className={`glass rounded-2xl p-3.5 ${editingId === o._id ? "ring-2 ring-lantern" : ""}`}>
+                    <div key={o._id} className={`surface rounded-2xl p-4 ${editingId === o._id ? "ring-2 ring-lavender" : ""}`}>
                       {GROUPS.map(([key, , label]) =>
                         o[key].length ? (
-                          <div key={key} className="flex items-center gap-2.5 py-1">
-                            <span className="text-[10px] uppercase tracking-[.15em] text-lavender w-14 shrink-0">{label}</span>
-                            <div className="flex gap-1.5 flex-wrap">
+                          <div key={key} className="flex items-center gap-2 py-1">
+                            <span className="text-xs text-moon/50 w-14 shrink-0">{label}</span>
+                            <div className="flex gap-2 flex-wrap">
                               {o[key].map((i) => (
-                                <span key={i._id} className="flex items-center gap-1.5 rounded-lg bg-white/[.06] pr-2 text-xs">
+                                <span key={i._id} className="flex items-center gap-2 rounded-lg bg-white/[.06] pr-2 text-xs">
                                   {i.image ? (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img src={i.image} alt="" className="w-7 h-7 rounded-lg object-cover" />
                                   ) : (
-                                    <span className="w-7 h-7 rounded-lg bg-violet/40 grid place-items-center">{i.name[0]}</span>
+                                    <span className="w-7 h-7 rounded-lg bg-white/[.06] grid place-items-center">{i.name[0]}</span>
                                   )}
                                   {i.name}
                                 </span>
@@ -233,13 +233,13 @@ export default function OutfitPlanner({ packageId, wardrobe, onChange }) {
                           </div>
                         ) : null
                       )}
-                      {o.notes && <p className="text-xs text-moon/55 mt-1.5">{o.notes}</p>}
-                      <div className="flex justify-end gap-1.5 mt-2">
+                      {o.notes && <p className="text-xs text-moon/55 mt-2">{o.notes}</p>}
+                      <div className="flex justify-end gap-2 mt-2">
                         <button className="icon-btn !w-8 !h-8" onClick={() => startEdit(o)} aria-label="Edit outfit">
-                          <Pencil size={14} />
+                          <Pencil size={16} />
                         </button>
-                        <button className="icon-btn !w-8 !h-8 hover:!text-lantern" onClick={() => setDeleting(o)} aria-label="Delete outfit">
-                          <Trash2 size={14} />
+                        <button className="icon-btn !w-8 !h-8 hover:!text-danger" onClick={() => setDeleting(o)} aria-label="Delete outfit">
+                          <Trash2 size={16} />
                         </button>
                       </div>
                     </div>

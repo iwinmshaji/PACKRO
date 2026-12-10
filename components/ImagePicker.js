@@ -29,7 +29,7 @@ export default function ImagePicker({ value, onChange, onBusy, label = "Image", 
     <div>
       <span className="label">{label}</span>
       <div
-        className={`relative w-full ${tall ? "aspect-[4/3]" : "aspect-[16/9]"} rounded-2xl overflow-hidden border border-dashed border-lavender/40 bg-night/40`}
+        className={`relative w-full ${tall ? "aspect-[4/3]" : "aspect-[16/9]"} rounded-2xl overflow-hidden border border-dashed border-line bg-night/40`}
       >
         {value ? (
           <>
@@ -49,9 +49,9 @@ export default function ImagePicker({ value, onChange, onBusy, label = "Image", 
           type="button"
           onClick={() => input.current?.click()}
           disabled={busy}
-          className={`absolute ${value ? "left-3 bottom-3 btn-ghost bg-night/70 !py-2" : "inset-0 flex flex-col items-center justify-center gap-2 text-lavender hover:bg-white/5"} transition`}
+          className={`absolute ${value ? "left-3 bottom-3 btn-ghost bg-night/70 !py-2" : "inset-0 flex flex-col items-center justify-center gap-2 text-moon/50 hover:bg-white/5"} transition-colors`}
         >
-          {busy ? <Loader2 size={20} className="animate-spin" /> : <ImagePlus size={value ? 16 : 26} />}
+          {busy ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={value ? 16 : 26} />}
           <span className="text-sm">{busy ? "Uploading…" : value ? "Change" : "Upload from device"}</span>
         </button>
       </div>

@@ -19,9 +19,9 @@ export default function ConfirmDialog({ open, onClose, onConfirm, title, message
   };
 
   return (
-    <Modal open={open} onClose={busy ? undefined : onClose} title={title} eyebrow="Are you sure?">
+    <Modal open={open} onClose={busy ? undefined : onClose} title={title}>
       <p className="text-moon/75 leading-relaxed">{message}</p>
-      <div className="mt-7 flex gap-3 justify-end">
+      <div className="mt-8 flex gap-3 justify-end">
         <button className="btn-ghost" onClick={onClose} disabled={busy}>
           Cancel
         </button>

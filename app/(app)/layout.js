@@ -8,9 +8,9 @@ export default async function AppLayout({ children }) {
 
   return (
     <div className="app-ui">
-      <div className="bg-veil" style={{ background: "linear-gradient(180deg, rgba(14,10,34,.62), rgba(14,10,34,.86))" }} />
+      <div className="bg-veil" style={{ background: "rgba(11,13,20,.9)" }} />
       <Dock username={user.username} />
-      <main className="min-h-dvh lg:pl-[124px] px-4 sm:px-6 lg:pr-10 pt-5 lg:pt-9 pb-28 lg:pb-12">{children}</main>
+      <main className="rise min-h-dvh lg:pl-[272px] px-4 sm:px-6 lg:pr-8 pt-4 lg:pt-8 pb-24 lg:pb-12">{children}</main>
     </div>
   );
 }

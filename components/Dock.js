@@ -5,7 +5,12 @@ import { Briefcase, Library, LogOut, Plus } from "lucide-react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
 
-// Desktop: floating rail on the left. Mobile: top bar + bottom dock.
+const NAV = [
+  { href: "/packages", label: "Packages", icon: Briefcase },
+  { href: "/library", label: "Library", icon: Library },
+];
+
+// Desktop: sidebar. Mobile: top bar + bottom bar.
 export default function Dock({ username }) {
   const router = useRouter();
   const path = usePathname();
@@ -30,61 +35,65 @@ export default function Dock({ username }) {
 
   return (
     <>
-      {/* desktop rail */}
-      <nav className="glass hidden lg:flex fixed left-6 top-6 bottom-6 w-[76px] rounded-[26px] flex-col items-center py-6 gap-3 z-40">
-        <Link href="/packages" className="mark text-[22px] mb-4" aria-label="PACKO home">
-          P<span className="moon" />
+      {/* desktop sidebar */}
+      <aside className="hidden lg:flex fixed inset-y-0 left-0 w-60 flex-col bg-[#090b11]/95 border-r border-line px-3 py-5 z-40">
+        <Link href="/packages" className="mark text-xl px-3 mb-8" aria-label="PACKO home">
+          PACK<span className="moon" />
         </Link>
-        <Link
-          href="/packages"
-          title="Packages"
-          className={`w-12 h-12 rounded-2xl grid place-items-center transition ${path.startsWith("/packages") ? "bg-lavender text-night" : "text-lavender hover:bg-white/10"}`}
-        >
-          <Briefcase size={19} />
-        </Link>
-        <Link
-          href="/library"
-          title="Library"
-          className={`w-12 h-12 rounded-2xl grid place-items-center transition ${path.startsWith("/library") ? "bg-lavender text-night" : "text-lavender hover:bg-white/10"}`}
-        >
-          <Library size={19} />
-        </Link>
-        <button title="New package" onClick={newPackage} className="w-12 h-12 rounded-2xl grid place-items-center text-lavender hover:bg-white/10 transition">
-          <Plus size={20} />
-        </button>
-        <div className="flex-1" />
-        <button title="Log out" onClick={logout} className="w-12 h-12 rounded-2xl grid place-items-center text-lavender hover:bg-white/10 transition">
-          <LogOut size={19} />
-        </button>
-        <div title={username} className="w-11 h-11 rounded-xl bg-lantern text-night grid place-items-center font-bold">
-          {initial}
+        <nav className="flex flex-col gap-1">
+          {NAV.map(({ href, label, icon: Icon }) => {
+            const on = path.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`flex items-center gap-3 h-9 px-3 rounded-lg text-sm transition-colors ${on ? "is-on" : "text-moon/60 hover:text-moon hover:bg-white/[.04]"}`}
+              >
+                <Icon size={16} />
+                {label}
+              </Link>
+            );
+          })}
+          <button onClick={newPackage} className="flex items-center gap-3 h-9 px-3 rounded-lg text-sm text-moon/60 hover:text-moon hover:bg-white/[.04] transition-colors">
+            <Plus size={16} />
+            New package
+          </button>
+        </nav>
+        <div className="mt-auto flex items-center gap-3 px-3 pt-4 border-t border-line">
+          <div className="w-8 h-8 rounded-lg bg-white/[.06] text-moon/70 grid place-items-center text-sm font-medium">{initial}</div>
+          <span className="text-sm text-moon/70 truncate flex-1">{username}</span>
+          <button title="Log out" onClick={logout} className="icon-btn !w-8 !h-8" aria-label="Log out">
+            <LogOut size={16} />
+          </button>
         </div>
-      </nav>
+      </aside>
 
       {/* mobile top bar */}
       <header className="lg:hidden flex items-center justify-between px-4 pt-5">
-        <Link href="/packages" className="mark text-2xl" aria-label="PACKO home">
+        <Link href="/packages" className="mark text-xl" aria-label="PACKO home">
           PACK<span className="moon" />
         </Link>
-        <div className="flex items-center gap-2 text-sm text-moon/70">
+        <div className="flex items-center gap-2 text-sm text-moon/60">
           <span className="max-w-[120px] truncate">{username}</span>
-          <div className="w-9 h-9 rounded-xl bg-lantern text-night grid place-items-center font-bold">{initial}</div>
+          <div className="w-8 h-8 rounded-lg bg-white/[.06] text-moon/70 grid place-items-center font-medium">{initial}</div>
         </div>
       </header>
 
-      {/* mobile bottom dock */}
-      <nav className="glass lg:hidden fixed left-4 right-4 bottom-4 z-40 rounded-[22px] flex items-center justify-around px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        <Link href="/packages" className={`w-12 h-12 rounded-2xl grid place-items-center ${onDashboard ? "bg-lavender text-night" : "text-lavender"}`} aria-label="Packages">
-          <Briefcase size={20} />
-        </Link>
-        <Link href="/library" className={`w-12 h-12 rounded-2xl grid place-items-center ${path.startsWith("/library") ? "bg-lavender text-night" : "text-lavender"}`} aria-label="Library">
-          <Library size={20} />
-        </Link>
-        <button onClick={newPackage} className="w-14 h-14 -mt-8 rounded-2xl grid place-items-center bg-lantern text-night shadow-lg shadow-lantern/30" aria-label="New package">
-          <Plus size={24} />
+      {/* mobile bottom bar */}
+      <nav className="lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-[#090b11]/95 border-t border-line flex items-center justify-around px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        {NAV.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} className={`flex flex-col items-center gap-1 w-16 py-1 text-xs ${path.startsWith(href) ? "text-moon" : "text-moon/50"}`}>
+            <Icon size={20} strokeWidth={1.5} />
+            {label}
+          </Link>
+        ))}
+        <button onClick={newPackage} className="flex flex-col items-center gap-1 w-16 py-1 text-xs text-moon/50" aria-label="New package">
+          <Plus size={20} strokeWidth={1.5} />
+          New
         </button>
-        <button onClick={logout} className="w-12 h-12 rounded-2xl grid place-items-center text-lavender" aria-label="Log out">
-          <LogOut size={20} />
+        <button onClick={logout} className="flex flex-col items-center gap-1 w-16 py-1 text-xs text-moon/50" aria-label="Log out">
+          <LogOut size={20} strokeWidth={1.5} />
+          Log out
         </button>
       </nav>
     </>

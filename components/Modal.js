@@ -22,15 +22,15 @@ export default function Modal({ open, onClose, title, eyebrow, children, wide = 
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`glass-strong rise relative w-full ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"} max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-6 sm:p-8`}
+        className={`surface relative w-full ${wide ? "sm:max-w-3xl" : "sm:max-w-lg"} max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl p-6 sm:p-8`}
       >
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
-            {eyebrow && <div className="eyebrow mb-1">{eyebrow}</div>}
-            <h2 className="font-serif text-3xl leading-none">{title}</h2>
+            {eyebrow && <div className="text-sm text-moon/50 mb-1">{eyebrow}</div>}
+            <h2 className="font-serif text-xl leading-tight">{title}</h2>
           </div>
           <button className="icon-btn shrink-0" onClick={onClose} aria-label="Close">
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
         {children}

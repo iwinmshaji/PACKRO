@@ -61,7 +61,7 @@ export default function LibraryPicker({ open, onClose, category, startKind, exis
             <button
               key={k}
               onClick={() => setKind(k)}
-              className={`px-3.5 py-1.5 rounded-xl text-sm border transition ${kind === k ? "bg-lavender text-night border-lavender font-semibold" : "border-line text-moon/70 hover:bg-white/10"}`}
+              className={`px-3 py-1.5 rounded-xl text-sm border transition-colors ${kind === k ? "is-on border-transparent" : "border-line text-moon/70 hover:bg-white/10"}`}
             >
               {KIND_LABEL[k]}
             </button>
@@ -70,7 +70,7 @@ export default function LibraryPicker({ open, onClose, category, startKind, exis
       )}
 
       {lib === null ? (
-        <div className="flex justify-center py-12 text-lavender">
+        <div className="flex justify-center py-12 text-moon/50">
           <Loader2 className="animate-spin" />
         </div>
       ) : shown.length === 0 ? (
@@ -91,21 +91,21 @@ export default function LibraryPicker({ open, onClose, category, startKind, exis
                 disabled={here}
                 onClick={() => toggle(item._id)}
                 aria-pressed={on}
-                className={`relative rounded-xl overflow-hidden border-2 text-left transition ${on ? "border-lantern" : "border-white/10 hover:border-lavender/60"} ${here ? "opacity-40 cursor-not-allowed" : ""}`}
+                className={`relative rounded-xl overflow-hidden border-2 text-left transition-colors ${on ? "border-lavender" : "border-white/10 hover:border-line"} ${here ? "opacity-40 cursor-not-allowed" : ""}`}
               >
                 <div className="aspect-square bg-night/60">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.image} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <span className="w-full h-full grid place-items-center font-serif text-3xl text-lavender/70 bg-[radial-gradient(circle_at_30%_20%,#3a2687,#140d33)]">
+                    <span className="w-full h-full grid place-items-center font-serif text-xl text-moon/30 bg-white/[.04]">
                       {item.name[0]}
                     </span>
                   )}
                 </div>
                 <div className="text-xs px-2 py-1.5 truncate bg-night/70">{here ? "Already added" : item.name}</div>
                 {on && (
-                  <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-lantern text-night grid place-items-center">
+                  <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-lavender text-night grid place-items-center">
                     <Check size={12} strokeWidth={3} />
                   </span>
                 )}
@@ -116,7 +116,7 @@ export default function LibraryPicker({ open, onClose, category, startKind, exis
       )}
 
       <div className="flex justify-between items-center gap-3 mt-6">
-        <Link href="/library" className="text-sm text-lavender hover:text-white">
+        <Link href="/library" className="text-sm text-moon/50 hover:text-moon">
           Manage library
         </Link>
         <div className="flex gap-3">

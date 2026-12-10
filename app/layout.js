@@ -1,10 +1,11 @@
-import { Newsreader, Plus_Jakarta_Sans, Space_Grotesk, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans, Space_Grotesk, Unbounded } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
 const body = Space_Grotesk({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"] });
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], style: ["normal", "italic"] });
-const jakarta = Plus_Jakarta_Sans({ variable: "--font-ui", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-ui", subsets: ["latin"], weight: ["400", "500", "600"] });
+const mono = JetBrains_Mono({ variable: "--font-jb", subsets: ["latin"], weight: ["400"] });
 const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], weight: ["600", "800"] });
 
 export const metadata = {
@@ -20,7 +21,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${body.variable} ${newsreader.variable} ${unbounded.variable} ${jakarta.variable} antialiased`}>
+    <html lang="en" className={`${body.variable} ${newsreader.variable} ${unbounded.variable} ${jakarta.variable} ${mono.variable} antialiased`}>
       <head>
         {/* poster shows on the very first paint, video takes over as soon as it can play */}
         <link rel="preload" href="/bg-poster.jpg" as="image" fetchPriority="high" />
@@ -45,9 +46,9 @@ export default function RootLayout({ children }) {
         <Toaster
           position="top-center"
           toastOptions={{
-            style: { background: "#1a1240", color: "#f5efff", border: "1px solid rgba(201,179,255,.25)", borderRadius: 14 },
-            success: { iconTheme: { primary: "#c9b3ff", secondary: "#1a1240" } },
-            error: { iconTheme: { primary: "#ff9ad5", secondary: "#1a1240" } },
+            style: { background: "#11141c", color: "#eef0f5", border: "1px solid rgba(238,240,245,.1)", borderRadius: 10, fontSize: 14 },
+            success: { iconTheme: { primary: "#4cc38a", secondary: "#11141c" } },
+            error: { iconTheme: { primary: "#e5484d", secondary: "#11141c" } },
           }}
         />
       </body>
