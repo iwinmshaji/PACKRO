@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Library as LibraryIcon, Plus, Search, Shirt, Tag } from "lucide-react";
+import { CalendarDays, Plus, Search, Shirt, Tag } from "lucide-react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/client";
 import PackageNav, { TYPE_ICON, usePackage } from "./PackageNav";
@@ -139,9 +139,6 @@ export default function CategoryWorkspace({ id, categoryId }) {
         <>
           <div className="flex gap-3 mb-5">
             {searchBox}
-            <button className="btn-ghost" onClick={() => setPicker({})}>
-              <LibraryIcon size={16} /> <span className="hidden sm:inline">Add from library</span>
-            </button>
           </div>
           {/* three independent columns; side-scroll on phones */}
           <div className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-thin -mx-4 px-4 sm:mx-0 sm:px-0 pb-2">
@@ -156,25 +153,20 @@ export default function CategoryWorkspace({ id, categoryId }) {
                       </h3>
                       <p className="text-xs text-moon/45 mt-1">{HINT[slot]}</p>
                     </div>
-                    <div className="flex gap-2">
-                      <button className="btn-ghost !px-2.5 !py-2" onClick={() => setPicker({ kind: slot })} title="Add from library" aria-label={`Add ${SLOT_LABEL[slot]} from library`}>
-                        <LibraryIcon size={16} />
-                      </button>
-                      <button className="btn !px-3 !py-2" onClick={() => setForm({ slot })} aria-label={`Add to ${SLOT_LABEL[slot]}`}>
-                        <Plus size={16} /> Add
-                      </button>
-                    </div>
+                    <button className="btn !h-9 !px-3 shrink-0" onClick={() => setPicker({ kind: slot })} aria-label={`Add ${SLOT_LABEL[slot]} from library`}>
+                      <Plus size={16} /> Add
+                    </button>
                   </header>
                   <div className="flex-1 overflow-y-auto scroll-thin p-3 max-h-[65dvh] lg:max-h-none">
                     {col.length === 0 ? (
                       <button
-                        onClick={() => setForm({ slot })}
+                        onClick={() => setPicker({ kind: slot })}
                         className="w-full h-40 rounded-2xl border border-dashed border-line text-sm text-moon/50 hover:bg-white/5 transition-colors"
                       >
                         {q ? "No matches here" : `No ${SLOT_LABEL[slot].toLowerCase()} yet — add one`}
                       </button>
                     ) : (
-                      <div className="grid grid-cols-2 gap-3">{col.map(card)}</div>
+                      <div className="grid grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">{col.map(card)}</div>
                     )}
                   </div>
                 </section>
@@ -186,11 +178,8 @@ export default function CategoryWorkspace({ id, categoryId }) {
         <>
           <div className="flex gap-3 mb-6">
             {searchBox}
-            <button className="btn-ghost" onClick={() => setPicker({})}>
-              <LibraryIcon size={16} /> <span className="hidden sm:inline">Add from library</span>
-            </button>
-            <button className="btn" onClick={() => setForm({})}>
-              <Plus size={16} /> <span className="hidden sm:inline">Add item</span>
+            <button className="btn shrink-0" onClick={() => setPicker({})}>
+              <Plus size={16} /> Add
             </button>
           </div>
           {items.length === 0 ? (
@@ -199,8 +188,8 @@ export default function CategoryWorkspace({ id, categoryId }) {
               title={`No ${category.name.toLowerCase()} items yet`}
               text={PLACEHOLDER[category.type]}
               action={
-                <button className="btn" onClick={() => setForm({})}>
-                  <Plus size={16} /> Add first item
+                <button className="btn" onClick={() => setPicker({})}>
+                  <Plus size={16} /> Add from library
                 </button>
               }
             />

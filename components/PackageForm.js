@@ -46,7 +46,7 @@ export default function PackageForm({ open, onClose, onSaved, pkg, nextNumber })
             className="field"
             value={form.name}
             maxLength={60}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
+            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
             placeholder="Office week, Gym bag, Wedding guest…"
           />
         </label>
@@ -57,11 +57,11 @@ export default function PackageForm({ open, onClose, onSaved, pkg, nextNumber })
             rows={2}
             maxLength={300}
             value={form.description}
-            onChange={(e) => setForm({ ...form, description: e.target.value })}
+            onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
             placeholder="A short note about what this package is for"
           />
         </label>
-        <ImagePicker label="Cover image · optional" value={form.coverImage} onChange={(coverImage) => setForm({ ...form, coverImage })} onBusy={setUploading} />
+        <ImagePicker label="Cover image · optional" value={form.coverImage} onChange={(coverImage) => setForm((f) => ({ ...f, coverImage }))} onBusy={setUploading} />
         <div className="flex justify-end gap-3 pt-2">
           <button type="button" className="btn-ghost" onClick={onClose}>
             Cancel

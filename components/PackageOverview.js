@@ -58,7 +58,7 @@ export default function PackageOverview({ id }) {
             <Stat value={pkg.plannedOutfits} label="outfits planned" />
             <Stat value={pkg.categories.length} label="categories" />
           </div>
-          <div className="flex gap-2 mt-auto pt-6">
+          <div className="flex flex-wrap gap-2 mt-auto pt-6">
             <button className="btn-ghost" onClick={() => setEditing(true)}>
               <Pencil size={16} /> Edit
             </button>
@@ -66,7 +66,7 @@ export default function PackageOverview({ id }) {
               <Trash2 size={16} /> Delete
             </button>
             {outfitsCat && (
-              <Link href={`/packages/${pkg._id}/${outfitsCat._id}?tab=planner`} className="btn ml-auto">
+              <Link href={`/packages/${pkg._id}/${outfitsCat._id}?tab=planner`} className="btn ml-auto whitespace-nowrap">
                 <CalendarDays size={16} /> Plan outfits
               </Link>
             )}

@@ -21,8 +21,11 @@ export default function ItemForm({ open, onClose, onSaved, item, categoryId, slo
     if (open) setForm(item ? { ...blank(item.slot), ...item } : blank(slot));
   }
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target ? e.target.value : e });
-  const qty = (n) => setForm({ ...form, quantity: Math.min(999, Math.max(1, Number(n) || 1)) });
+  const set = (k) => (e) => {
+    const v = e?.target ? e.target.value : e;
+    setForm((f) => ({ ...f, [k]: v }));
+  };
+  const qty = (n) => setForm((f) => ({ ...f, quantity: Math.min(999, Math.max(1, Number(n) || 1)) }));
 
   const submit = async (e) => {
     e.preventDefault();
@@ -74,7 +77,7 @@ export default function ItemForm({ open, onClose, onSaved, item, categoryId, slo
                   <button
                     type="button"
                     key={k}
-                    onClick={() => setForm({ ...form, slot: k })}
+                    onClick={() => setForm((f) => ({ ...f, slot: k }))}
                     className={`rounded-xl py-2 text-sm border transition-colors ${form.slot === k ? "is-on border-transparent" : "border-line text-moon/70 hover:bg-white/10"}`}
                   >
                     {v}

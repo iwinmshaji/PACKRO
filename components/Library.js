@@ -47,19 +47,25 @@ export default function Library() {
     const added = [];
     let failed = 0;
     setBulk({ done: 0, total: files.length });
-    // one at a time so a big batch doesn't overload the server
-    for (let i = 0; i < files.length; i++) {
-      try {
-        const image = await uploadImage(files[i]);
-        const name = nameFromFile(files[i].name, `New ${label} ${i + 1}`);
-        const item = await api("/api/library", { method: "POST", body: { kind: section, name, image } });
-        added.push(item);
-        setList((l) => [item, ...l]);
-      } catch {
-        failed++;
+    // three uploads at a time: much faster than one by one, without flooding the server
+    let next = 0;
+    let done = 0;
+    const worker = async () => {
+      while (next < files.length) {
+        const i = next++;
+        try {
+          const image = await uploadImage(files[i]);
+          const name = nameFromFile(files[i].name, `New ${label} ${i + 1}`);
+          const item = await api("/api/library", { method: "POST", body: { kind: section, name, image } });
+          added.push(item);
+          setList((l) => [item, ...l]);
+        } catch {
+          failed++;
+        }
+        setBulk({ done: ++done, total: files.length });
       }
-      setBulk({ done: i + 1, total: files.length });
-    }
+    };
+    await Promise.all([worker(), worker(), worker()]);
     setBulk(null);
     if (added.length) toast.success(`Added ${added.length} ${added.length === 1 ? "item" : "items"}. Click an item to rename it`);
     if (failed) toast.error(`${failed} ${failed === 1 ? "photo" : "photos"} could not be uploaded`);
@@ -138,17 +144,17 @@ export default function Library() {
                   </span>
                 )}
               </button>
-              <div className="p-4 flex items-start gap-2">
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-medium truncate" title={item.name}>{item.name}</h4>
-                  {item.description && <p className="text-xs text-moon/55 mt-0.5 line-clamp-1">{item.description}</p>}
+              <div className="p-3 sm:p-4">
+                <h4 className="font-medium leading-snug line-clamp-2 break-words" title={item.name}>{item.name}</h4>
+                {item.description && <p className="text-xs text-moon/55 mt-1 line-clamp-1">{item.description}</p>}
+                <div className="flex justify-end gap-2 mt-3">
+                  <button className="icon-btn !w-8 !h-8" onClick={() => setForm({ item })} aria-label={`Edit ${item.name}`}>
+                    <Pencil size={16} />
+                  </button>
+                  <button className="icon-btn !w-8 !h-8 hover:!text-danger" onClick={() => setDeleting(item)} aria-label={`Delete ${item.name}`}>
+                    <Trash2 size={16} />
+                  </button>
                 </div>
-                <button className="icon-btn !w-7 !h-7 shrink-0" onClick={() => setForm({ item })} aria-label={`Edit ${item.name}`}>
-                  <Pencil size={16} />
-                </button>
-                <button className="icon-btn !w-7 !h-7 shrink-0 hover:!text-danger" onClick={() => setDeleting(item)} aria-label={`Delete ${item.name}`}>
-                  <Trash2 size={16} />
-                </button>
               </div>
             </article>
           ))}

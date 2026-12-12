@@ -10,7 +10,7 @@ const NAV = [
   { href: "/library", label: "Library", icon: Library },
 ];
 
-// Desktop: sidebar. Mobile: top bar + bottom bar.
+// Desktop: sidebar. Mobile: sticky top bar.
 export default function Dock({ username }) {
   const router = useRouter();
   const path = usePathname();
@@ -68,34 +68,36 @@ export default function Dock({ username }) {
         </div>
       </aside>
 
-      {/* mobile top bar */}
-      <header className="lg:hidden flex items-center justify-between px-4 pt-5">
-        <Link href="/packages" className="mark text-xl" aria-label="PACKO home">
-          PACK<span className="moon" />
-        </Link>
-        <div className="flex items-center gap-2 text-sm text-moon/60">
-          <span className="max-w-[120px] truncate">{username}</span>
-          <div className="w-8 h-8 rounded-lg bg-white/[.06] text-moon/70 grid place-items-center font-medium">{initial}</div>
-        </div>
-      </header>
-
-      {/* mobile bottom bar */}
-      <nav className="lg:hidden fixed left-0 right-0 bottom-0 z-40 bg-[#090b11]/95 border-t border-line flex items-center justify-around px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-        {NAV.map(({ href, label, icon: Icon }) => (
-          <Link key={href} href={href} className={`flex flex-col items-center gap-1 w-16 py-1 text-xs ${path.startsWith(href) ? "text-moon" : "text-moon/50"}`}>
-            <Icon size={20} strokeWidth={1.5} />
-            {label}
+      {/* mobile: one sticky bar at the top (the bottom edge is taken by Netlify's badge) */}
+      <header className="lg:hidden sticky top-0 z-40 -mt-px bg-[#090b11]/95 border-b border-line">
+        <div className="flex items-center justify-between px-4 h-14">
+          <Link href="/packages" className="mark text-lg" aria-label="PACKO home">
+            PACK<span className="moon" />
           </Link>
-        ))}
-        <button onClick={newPackage} className="flex flex-col items-center gap-1 w-16 py-1 text-xs text-moon/50" aria-label="New package">
-          <Plus size={20} strokeWidth={1.5} />
-          New
-        </button>
-        <button onClick={logout} className="flex flex-col items-center gap-1 w-16 py-1 text-xs text-moon/50" aria-label="Log out">
-          <LogOut size={20} strokeWidth={1.5} />
-          Log out
-        </button>
-      </nav>
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-moon/60 max-w-[120px] truncate">{username}</span>
+            <button onClick={logout} className="icon-btn" aria-label="Log out">
+              <LogOut size={16} />
+            </button>
+          </div>
+        </div>
+        <nav className="flex gap-1 px-2 pb-2">
+          {NAV.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              className={`flex items-center gap-2 h-9 px-3 rounded-lg text-sm ${path.startsWith(href) ? "is-on" : "text-moon/60"}`}
+            >
+              <Icon size={16} />
+              {label}
+            </Link>
+          ))}
+          <button onClick={newPackage} className="flex items-center gap-2 h-9 px-3 rounded-lg text-sm text-moon/60 ml-auto" aria-label="New package">
+            <Plus size={16} />
+            New
+          </button>
+        </nav>
+      </header>
     </>
   );
 }

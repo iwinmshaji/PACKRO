@@ -19,7 +19,10 @@ export default function LibraryForm({ open, onClose, onSaved, item, kind }) {
     if (open) setForm(item ? { ...blank(item.kind), ...item } : blank(kind));
   }
 
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target ? e.target.value : e });
+  const set = (k) => (e) => {
+    const v = e?.target ? e.target.value : e;
+    setForm((f) => ({ ...f, [k]: v }));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -56,7 +59,7 @@ export default function LibraryForm({ open, onClose, onSaved, item, kind }) {
                 <button
                   type="button"
                   key={k}
-                  onClick={() => setForm({ ...form, kind: k })}
+                  onClick={() => setForm((f) => ({ ...f, kind: k }))}
                   className={`rounded-xl py-2 text-sm border transition-colors ${form.kind === k ? "is-on border-transparent" : "border-line text-moon/70 hover:bg-white/10"}`}
                 >
                   {KIND_LABEL[k]}

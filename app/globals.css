@@ -276,7 +276,8 @@ body {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
-.rise { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* "backwards": once finished it leaves no stacking context, so fixed pop-ups stay on top */
+.rise { animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
 
 input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); cursor: pointer; }
 

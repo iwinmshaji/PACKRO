@@ -103,7 +103,8 @@ export default function LibraryPicker({ open, onClose, category, startKind, exis
                     </span>
                   )}
                 </div>
-                <div className="text-xs px-2 py-1.5 truncate bg-night/70">{here ? "Already added" : item.name}</div>
+                <div className="text-xs px-2 py-1.5 truncate bg-night/70">{item.name}</div>
+                {here && <span className="absolute top-2 left-2 chip !bg-night/80 !text-moon !py-0.5 !text-xs">Added</span>}
                 {on && (
                   <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-lavender text-night grid place-items-center">
                     <Check size={12} strokeWidth={3} />

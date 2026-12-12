@@ -17,11 +17,11 @@ export default function ItemCard({ item, onEdit, onDelete, onQuantity, compact =
           <span className="absolute top-2.5 left-2.5 chip !bg-night/70 !text-moon !py-0.5">×{item.quantity}</span>
         )}
       </button>
-      <div className="p-4">
-        <h4 className="font-medium leading-snug truncate" title={item.name}>{item.name}</h4>
+      <div className={compact ? "p-3" : "p-4"}>
+        <h4 className="font-medium leading-snug line-clamp-2 break-words" title={item.name}>{item.name}</h4>
         {item.description && <p className="text-xs text-moon/55 mt-0.5 line-clamp-2">{item.description}</p>}
         {item.notes && !compact && <p className="text-xs text-moon/50 mt-1 line-clamp-1">{item.notes}</p>}
-        <div className="flex items-center justify-between mt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 mt-3">
           <div className="flex items-center gap-1">
             <button className="icon-btn !w-7 !h-7" onClick={() => onQuantity(item.quantity - 1)} disabled={item.quantity <= 1} aria-label="Decrease quantity">
               <Minus size={16} />
